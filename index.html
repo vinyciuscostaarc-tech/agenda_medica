@@ -24,7 +24,7 @@
             width: 350px;
             padding: 25px;
             border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 1);
+            box-shadow: 0 2px 4px rgba(0 0 0 1);
           }
          h2 {text-align: center; margin-bottom: 20px; color: #0056b3;}
          .form-group {margin-bottom: 15px;}
@@ -48,7 +48,7 @@
          }
          section {
           background-color: white; padding: 20px; 
-          border-radius: 8px; box-shadow: 0, 2px, 4px rgba(0, 0, 0, 0.1);
+          border-radius: 8px; box-shadow: 0, 2px, 4px rgba(0  0 0 0.1);
           flex: 1;
          }
          h1 {margin-bottom: 10px;}
@@ -58,7 +58,7 @@
              padding-bottom: 10px;
              margin-bottom: 20px;
             }
-          input[type="text"], input[type="email"], input[type="datatime-local"], select,textarea {
+          input[type="text"], input[type="email"], input[type="datetime-local"], select,textarea {
             width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;
           } 
           table {width: 100%; border-collapse: collapse; margin-top: 15px; }
@@ -81,11 +81,11 @@
                <input type="email" id="email-login" required>
            </div> 
           <div class="form-group">
-              <label for="senha-login">Senha</label> 
+              <label for="senha-login">Senha:</label> 
               <input type="password" id="senha-login" required>
           </div>  
            <div class="form-group">
-              <label for="senha2-login">Confirmar senha</label> 
+              <label for="senha2-login">Confirmar senha:</label> 
               <input type="password" id="senha2-login" required>
           </div>    
           <button type="submit">Entrar</button>
@@ -116,4 +116,86 @@
                   <option value="tratamento">Tratamento</option>
                 </select>
               </div>
-              <div class="form-group"
+              <div class="form-group">
+                        <label for="data-hora">Data e Hora:</label>
+                        <input type="datetime-local" id="data-hora" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medico">Médico/Especialidade:</label>
+                        <input type="text" id="medico" required list="medicos">
+                        <datalist id="medicos">
+                            <option value="Dra. Anna Costa - Cardiologia">
+                            <option value="Dr. Bruno Silva - Odontologia">
+                            <option value="Clínica Geral">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="email-paciente">E-mail de Contato:</label>
+                        <input type="email" id="email-paciente" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="observacoes">Observações:</label>
+                        <textarea id="observacoes" rows="3"></textarea>
+                    </div>
+                    <button type="submit">Agendar Compromisso</button>
+                </form>
+            </section>
+
+            <section id="lista-compromissos">
+                <h2>Próximos Compromissos</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Tipo</th>
+                            <th>Data</th>
+                            <th>Médico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Paciente">João P. Silva</td>
+                            <td data-label="Tipo">Consulta</td>
+                            <td data-label="Data">27/11/2025 10:00</td>
+                            <td data-label="Médico">Dra. Anna Costa</td>
+                        </tr>
+                        <tr class="exame">
+                            <td data-label="Paciente">Maria F. Arcanjo</td>
+                            <td data-label="Tipo">Exame</td>
+                            <td data-label="Data">27/11/2025 14:30</td>
+                            <td data-label="Médico">Laboratório B</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Agenda Médica | Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('form-login');
+        const loginSection = document.getElementById('login-section');
+        const sistema = document.getElementById('sistema');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email-login').value;
+            const senha = document.getElementById('senha-login').value;
+            const senha2 = document.getElementById('senha2-login').value;
+
+            if (senha !== senha2) {
+                alert('As senhas não conferem!');
+                return;
+            }
+
+            loginSection.style.display = 'none';
+            sistema.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>

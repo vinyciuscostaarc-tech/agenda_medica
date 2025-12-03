@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+  <html lang="pt-BR">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Agenda Médica - Gerenciamento de consultas</title>
+        
+      <style>
+       * {
+         box-sizing:border-box;
+         margin: 0;
+         padding: 0;
+         }
+        body {font-family: Arial, sans-serif; background-color: #f4f7f9;}
+          
+          #login-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+          }
+          .login-container {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 1);
+          }
+         h2 {text-align: center; margin-bottom: 20px; color: #0056b3;}
+         .form-group {margin-bottom: 15px;}
+         label {font-weight: bold ; display: block; margin-bottom: 5px;}
+         input[type="email"], input[type="password"] {
+          width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;
+         }
+         button {
+          width: 100%; padding: 10px; border: none; border-radius: 4px;
+          background-color: #28a745; color: white; font-size: 16px; cursor: pointer;
+         }
+         button:hover {background-color: #1e7e34;}
+         #sistema {display: none;}
+
+         header {
+          background-color: #007bff ;
+          color: white; padding: 20px; text-align: center;
+         }
+         main {
+          max-width: 1200px; margin: 20px auto; padding: 20px; display: flex; gap: 30px;
+         }
+         section {
+          background-color: white; padding: 20px; 
+          border-radius: 8px; box-shadow: 0, 2px, 4px rgba(0, 0, 0, 0.1);
+          flex: 1;
+         }
+         h1 {margin-bottom: 10px;}
+         h2 {
+             color:#0056b3 ;
+             border-bottom: 2px solid #007bff;
+             padding-bottom: 10px;
+             margin-bottom: 20px;
+            }
+          input[type="text"], input[type="email"], input[type="datatime-local"], select,textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;
+          } 
+          table {width: 100%; border-collapse: collapse; margin-top: 15px; }
+          th, td {padding: 12px; border-bottom: 1px solid #ddd; }
+          th {background-color: #e9ecef; }
+          .exame {background-color: #fff3cd; }
+          footer {
+            text-align: center; padding: 10px; background-color: #333; color: white;
+          }
+      </style>  
+  </head>
+  <body>
+      
+    <section id="login-section">
+      <div class="login-container">
+         <h2>Login</h2>
+         <form id="form-login">
+          <div class="form-group">
+               <label for="email-login">E-mail:</label>
+               <input type="email" id="email-login" required>
+           </div> 
+          <div class="form-group">
+              <label for="senha-login">Senha</label> 
+              <input type="password" id="senha-login" required>
+          </div>  
+           <div class="form-group">
+              <label for="senha2-login">Confirmar senha</label> 
+              <input type="password" id="senha2-login" required>
+          </div>    
+          <button type="submit">Entrar</button>
+        </form>
+     </div>
+ </section>
+
+ <div id="sistema">
+      <header>
+        <h1>🗓️ Agenda Médica Central</h1>
+        <p>Controle de Compromissos (Consultas, Exames e Tratamentos)</p>
+      </header> 
+      
+      <main>
+         <section id="agendamento">
+          <h2>Novo agendamento</h2>
+          <form id="form-agendamento">
+              <div class="form-group">
+                <label for="nome-paciente">Nome do Paciente:</label>
+                 <input type="text" id="nome-paciente" required minlength="3">
+              </div>
+              <div class="form-group">
+                <label for="tipo-compromisso">Tipo de Compromisso:</label>
+                <select id="tipo-compromisso" required>
+                  <option value="">Selecione...</option>
+                  <option value="consulta">Consulta</option>
+                  <option value="exame">Exame</option>
+                  <option value="tratamento">Tratamento</option>
+                </select>
+              </div>
+              <div class="form-group"
